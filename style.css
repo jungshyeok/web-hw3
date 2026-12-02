@@ -1,0 +1,459 @@
+/* =========================================================
+   1. 변수 : 색, 글꼴, 간격은 여기서만 관리
+   ========================================================= */
+:root {
+  --bg: #141e30;
+  --surface: #1f2b44;
+  --text: #f5f5f7;
+  --accent: #4da3ff;
+  --warn: #ff5a5f;
+  --badge: #ffc107;
+  --ink: #222222;
+  --glow: rgba(255, 193, 7, 0.6);
+  --font-title: "Black Han Sans", sans-serif;
+  --font-body: "Noto Sans KR", sans-serif;
+  --gap: 20px;
+}
+
+/* =========================================================
+   2. 기본 : 페이지 배경과 글꼴
+   ========================================================= */
+body {
+  margin: 0;
+  padding: 16px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-title);
+  font-weight: 400;
+}
+
+a {
+  color: var(--accent);
+}
+
+/* =========================================================
+   3. 공통 폭 : 본문 1100px 가운데 정렬
+   ========================================================= */
+main,
+.top,
+.hero,
+footer {
+  max-width: 1100px;
+  margin: 0 auto 24px;
+}
+
+/* =========================================================
+   4. 헤더 : 제목 왼쪽, 내비 오른쪽 (교재 7.1절)
+   ========================================================= */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.top h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: right;
+}
+
+nav a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--accent);
+}
+
+/* =========================================================
+   5. 히어로 : w1280 배경 + 어두운 오버레이 (교재 6.4절)
+   ========================================================= */
+.hero {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+    url("https://image.tmdb.org/t/p/w1280/jULvvUymAqM18gIDHbMRfKHbCSB.jpg");
+  background-size: cover;
+  background-position: center;
+  min-height: 40vh;
+  padding: 24px;
+  box-sizing: border-box;
+  color: var(--text);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero h2 {
+  margin-top: 0;
+  font-size: 2rem;
+}
+
+/* =========================================================
+   6. 섹션 제목과 기준일
+   ========================================================= */
+.basis {
+  margin-top: -8px;
+  color: var(--accent);
+}
+
+/* =========================================================
+   7. 보드 격자 : 기본 1열 (교재 7.2절, 열 수는 미디어 쿼리에서)
+   ========================================================= */
+.board {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+}
+
+/* =========================================================
+   8. 카드 : 상자, 포스터, 글자, hover (교재 6.6절, 6.8절)
+   ========================================================= */
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 32px var(--glow);
+}
+
+.poster {
+  width: 100%;
+  display: block;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.info {
+  padding: 12px 16px;
+}
+
+.info h3 {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+}
+
+.info p {
+  margin: 4px 0;
+  font-size: 0.9rem;
+}
+
+/* =========================================================
+   9. 배지 : 평점(오른쪽 위), 순위(왼쪽 위) (교재 6.5절)
+   ========================================================= */
+.badge,
+.rank {
+  position: absolute;
+  top: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: bold;
+}
+
+.badge {
+  right: 12px;
+  background: var(--badge);
+  color: var(--ink);
+}
+
+.rank {
+  left: 12px;
+  background: var(--warn);
+  color: var(--text);
+}
+
+/* =========================================================
+   10. 순위 변동 : 가상 요소로 기호 붙이기 (교재 5.3절)
+   ========================================================= */
+.change.up::before {
+  content: "▲";
+}
+
+.change.down::before {
+  content: "▼";
+}
+
+.change.new::before {
+  content: "NEW";
+}
+
+.change.up,
+.change.new {
+  color: var(--warn);
+}
+
+.change.down {
+  color: var(--accent);
+}
+
+/* =========================================================
+   11. 대체 표지 : 포스터가 없는 영화
+   ========================================================= */
+.card.no-poster .poster-fallback {
+  aspect-ratio: 2 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  font-family: var(--font-title);
+  color: var(--text);
+  background: linear-gradient(135deg, var(--accent), var(--surface));
+}
+
+/* =========================================================
+   12. 상세 페이지 : 배경 오버레이와 2단 격자
+   ========================================================= */
+.detail-page {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+    url("https://image.tmdb.org/t/p/w1280/jULvvUymAqM18gIDHbMRfKHbCSB.jpg");
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+}
+
+.detail img {
+  width: 100%;
+  display: block;
+  border-radius: 12px;
+}
+
+.detail dl {
+  margin: 0;
+}
+
+.detail dt {
+  margin-top: 12px;
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.detail dd {
+  margin: 4px 0 0;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   13. 푸터 : TMDB 고지와 KOBIS 출처
+   ========================================================= */
+footer {
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   14. 미디어 쿼리 (교재 7.3절, 모바일 우선, 파일 맨 아래)
+   ========================================================= */
+/* 600px 이상 : 내비 가로, 보드 2열, 상세 2단 */
+@media (min-width: 600px) {
+  nav ul {
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .board {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .detail {
+    grid-template-columns: 1fr 2fr;
+  }
+}
+
+/* 1024px 이상 : 보드 4열, 히어로 크게 */
+@media (min-width: 1024px) {
+  .board {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .hero {
+    min-height: 60vh;
+  }
+
+  .hero h2 {
+    font-size: 3rem;
+  }
+}
+
+/* =========================================================
+   ========================================================= */
+.card.hot .badge {
+  background: var(--warn);
+  color: var(--text);
+}
+
+/* =========================================================
+   16. 도구 막대 : 검색창, 보기 라디오, 정렬 상자, 개수 (12주차)
+   ========================================================= */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: var(--gap);
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.toolbar input[type="search"],
+.toolbar select {
+  padding: 6px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.toolbar input[type="search"] {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.toolbar fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 4px 10px 6px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+}
+
+.toolbar legend {
+  padding: 0 4px;
+  font-size: 0.85rem;
+}
+
+.toolbar p {
+  margin: 0;
+}
+
+/* =========================================================
+   17. 찜 버튼 : 평점 배지 아래, 찜하면 빨강 (12주차)
+   ========================================================= */
+.card {
+  cursor: pointer;
+}
+
+.like {
+  position: absolute;
+  top: 52px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: var(--text);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.like.liked {
+  color: var(--warn);
+}
+
+/* =========================================================
+   18. 빈 결과 : 0건일 때만 문구 보이기 (12주차 단계 6)
+   ========================================================= */
+.state-empty {
+  display: none;
+}
+
+.board.is-empty + .state-empty {
+  display: block;
+}
+
+/* =========================================================
+   19. 상세 대화상자 : <dialog>
+   ========================================================= */
+dialog {
+  width: min(720px, 92vw);
+  max-height: 90vh;
+  padding: 20px;
+  border: none;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+#detailBody {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+}
+
+#detailBody h2 {
+  margin-top: 0;
+}
+
+#detailBody dt {
+  margin-top: 10px;
+  color: var(--accent);
+  font-weight: bold;
+}
+
+#detailBody dd {
+  margin: 4px 0 0;
+  line-height: 1.6;
+}
+
+.detail-poster {
+  width: 100%;
+  display: block;
+  border-radius: 12px;
+}
+
+#closeDetail {
+  margin-top: 16px;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--ink);
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+@media (min-width: 600px) {
+  #detailBody {
+    grid-template-columns: 1fr 2fr;
+  }
+}
